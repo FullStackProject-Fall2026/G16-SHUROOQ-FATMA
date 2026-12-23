@@ -1,0 +1,21 @@
+services:
+  server:
+    build:
+      context: ./server
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - ./server/.env
+    environment:
+      PORT: "3000"
+      CLIENT_URL: "http://localhost:5173,http://127.0.0.1:5173"
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: "http://localhost:3000"
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - server
